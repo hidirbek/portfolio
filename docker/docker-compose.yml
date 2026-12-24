@@ -1,0 +1,53 @@
+# The portfolio as one container. On the server, in the folder the package was unpacked to:
+#
+#   docker compose up -d --build
+#
+# No port is published. HTTPS comes from a Caddy that runs on the same machine: this container
+# joins the external `proxy` network and Caddy reaches it by name. The block for the Caddyfile:
+#
+#   khidirbek.uz, www.khidirbek.uz {
+#       reverse_proxy portfolio:3000
+#   }
+
+services:
+  app:
+    build: .
+    image: portfolio
+    container_name: portfolio
+    restart: unless-stopped
+    environment:
+      TRUST_PROXY: "1"
+    env_file:
+      # Optional: TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID, see .env.example
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data
+    networks:
+      - proxy
+    # It shares the machine with other applications: small, and with no rights it does not need.
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 100
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  proxy:
+    external: true

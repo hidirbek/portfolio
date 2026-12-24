@@ -98,8 +98,9 @@ Any host that runs Node 20 or newer works. Make the package first:
 npm run pack
 ```
 
-It leaves `deploy/khidirbek-uz.zip`: the built site, the server code and a `package.json`
-that lists only the two packages the server needs. Nothing is built on the server.
+It leaves `deploy/khidirbek-uz.zip`: the built site, the server code, and a `package.json`
+with a lock file for only the two packages the server needs, at the versions tested here.
+Nothing is built on the server.
 
 A host that builds from the repository itself needs no package: `npm ci`, `npm run build`,
 then `npm start`.
@@ -119,49 +120,45 @@ If the hosting's placeholder page shows instead of the site, delete the placehol
 file from `public_html`. To update the site later: `npm run pack` again, upload and extract
 over the old files (leave `data/` and `.env` alone), restart.
 
-### A VPS
+### A server with Docker
 
-Extract the package to `/srv/portfolio`, run `npm install --omit=dev` there, put
-`TRUST_PROXY=1` into `.env`, and keep it running with systemd behind Caddy, which gets the
-certificate by itself:
-
-```
-# /etc/systemd/system/portfolio.service
-[Unit]
-Description=Portfolio
-After=network.target
-
-[Service]
-WorkingDirectory=/srv/portfolio
-ExecStart=/usr/bin/node server/index.js
-Restart=always
-User=www-data
-
-[Install]
-WantedBy=multi-user.target
-```
+For a machine where a Caddy container already provides HTTPS and shares a Docker network
+named `proxy` with the applications behind it:
 
 ```
-# /etc/caddy/Caddyfile
+bash scripts/ship.sh root@your-server
+```
+
+It builds the package, uploads it to `/opt/portfolio` and starts one container named
+`portfolio`: 256 MB, read-only, no published port. The same command updates the site later.
+Then point the domain at the server and give Caddy the site:
+
+```
 khidirbek.uz, www.khidirbek.uz {
-	reverse_proxy localhost:3000
+	reverse_proxy portfolio:3000
 }
 ```
 
-The service user must be able to write to `/srv/portfolio/data`, where the contact form's
-messages are kept (or point `DATA_DIR` somewhere else).
+Messages from the contact form are kept in `/opt/portfolio/data` on the server. An optional
+`.env` in `/opt/portfolio` holds the Telegram settings; after changing it run
+`docker compose up -d` there.
+
+Without Docker the package runs wherever Node does: `npm ci --omit=dev`, then `npm start`,
+behind a web server that adds HTTPS (set `TRUST_PROXY=1`).
 
 ### DNS
 
 With hosting from the registrar the domain only needs the hosting's name servers. For a
-VPS add two A records, `@` and `www`, with the server's address.
+server of your own add two A records, `@` and `www`, with the server's address.
 
 ## Layout of the project
 
 ```
 index.html            page shell and meta tags
 app.cjs               startup file for hosting panels (loads server/index.js)
+docker/               Dockerfile and compose file that go into the upload package
 scripts/pack.mjs      makes the upload package
+scripts/ship.sh       uploads the package to a Docker server and restarts the container
 server/               Express: api.js (contact form), index.js (serves dist/)
 src/content/          all text, three languages
 src/film/             scroll clock, timeline, captions, labels, top bar, chapter line

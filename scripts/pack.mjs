@@ -21,6 +21,10 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(site, { recursive: true });
 for (const dir of ['dist', 'server']) cpSync(path.join(root, dir), path.join(site, dir), { recursive: true });
 for (const file of ['app.cjs', '.env.example']) cpSync(path.join(root, file), path.join(site, file));
+// For a server that runs Docker: the package is its own build context.
+for (const file of ['Dockerfile', 'docker-compose.yml', '.dockerignore']) {
+  cpSync(path.join(root, 'docker', file), path.join(site, file));
+}
 
 // The server imports a couple of packages; everything else in package.json builds the site
 // and has no business on the server. Find them in the code, so the list cannot go stale.
@@ -54,6 +58,18 @@ writeFileSync(
     2,
   )}\n`,
 );
+
+// A lock file for exactly those packages, cut down from the project's own: the server installs
+// the versions that were tested here, each checked against its hash.
+cpSync(path.join(root, 'package-lock.json'), path.join(site, 'package-lock.json'));
+const lock = 'npm install --package-lock-only --ignore-scripts --no-audit --no-fund';
+const locked = [`${lock} --offline`, lock].some(
+  (cmd) => spawnSync(cmd, { cwd: site, shell: true, stdio: 'ignore' }).status === 0,
+);
+if (!locked) {
+  console.error('Could not write package-lock.json for the package.');
+  process.exit(1);
+}
 
 // One archive to upload. Windows and macOS ship a tar that writes zip files; elsewhere use zip.
 const entries = readdirSync(site);
