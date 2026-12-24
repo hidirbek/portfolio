@@ -4,11 +4,11 @@ export const en: Content = {
   meta: {
     title: 'Khidirbek Oktyabrov, software engineer',
     description:
-      'Khidirbek Oktyabrov is a software engineer in Tashkent who designs hardware, writes firmware and builds the systems a 70+ store retail chain runs on.',
+      'Khidirbek Oktyabrov is a software engineer in Tashkent. He builds web systems for a 70+ store retail chain and designs electronic devices and their firmware.',
   },
   bar: {
     work: 'Work',
-    path: 'Path',
+    path: 'Experience',
     contact: 'Contact',
     cv: 'Download CV',
     language: 'Language',
@@ -27,14 +27,14 @@ export const en: Content = {
   card: { first: 'Khidirbek', last: 'Oktyabrov', role: 'Software Engineer' },
   hero: {
     h1: 'Khidirbek Oktyabrov, software engineer in Tashkent',
-    thesis: ['From the circuit', 'board to the', 'checkout.'],
-    lede: 'I design hardware, write firmware and build the systems a 70+ store retail chain runs on.',
+    thesis: ['I build web systems', 'and electronic devices.'],
+    lede: 'At DILMUSS, a chain of 70+ clothing stores, I work on the warehouse system, the online shop and the loyalty bot. I also design circuit boards and write firmware.',
     hint: 'Scroll to play',
   },
   about: {
     lines: [
       'This badge is my own design: the circuit board, the case and the firmware.',
-      'By day I’m a software engineer at DILMUSS, a fashion retail chain with 70+ stores across Uzbekistan. I’m also studying for a master’s degree in artificial intelligence.',
+      'I work as a software engineer at DILMUSS and study for a master’s degree in artificial intelligence at the National University of Uzbekistan.',
     ],
     hint: 'Keep scrolling to open it.',
   },
@@ -81,11 +81,11 @@ export const en: Content = {
         body: 'The full warehouse cycle in one system: receiving, putaway, picking with reservations, transfers, stocktaking and handheld-scanner workflows.',
       },
       {
-        title: 'Every piece is scanned',
+        title: 'Piece-level tracking',
         body: 'Goods are tracked piece by piece from receiving to the store bag. A 3D map shows both floors of the warehouse, cell by cell.',
       },
       {
-        title: 'Connected to the tills',
+        title: 'Integration with the tills',
         body: 'Two-way integration with the BILLZ POS system, plus a demand-based allocation engine that distributes stock across stores. In production since December 2026.',
       },
     ],
@@ -139,7 +139,7 @@ export const en: Content = {
         body: 'The autonomy stack for our team’s TEKNOFEST boat. A Pixhawk 6X with ArduPilot handles real-time control; an NVIDIA Jetson Orin Nano running ROS 2 handles perception and planning. They talk over MAVLink 2.0.',
       },
       {
-        title: 'It sees, decides and reports',
+        title: 'Perception, planning and communication',
         body: 'LiDAR and camera data are fused with a TensorRT-accelerated YOLOv11n model, and a DWA planner steers around obstacles. A 433 MHz LoRa link, a dual-stage emergency cutoff and a web-based ground control station with live telemetry complete the system.',
       },
     ],
@@ -154,8 +154,8 @@ export const en: Content = {
     },
   },
   outro: {
-    title: 'That was the film.',
-    body: 'More work, my path and how to reach me are below.',
+    title: 'Those were the main projects.',
+    body: 'More work, my experience and contact details are below.',
   },
   more: {
     title: 'More work',
@@ -234,7 +234,7 @@ export const en: Content = {
     ],
   },
   path: {
-    title: 'Path',
+    title: 'Experience and education',
     workTitle: 'Work',
     work: [
       { when: '09/2026 – present', role: 'Software Engineer', org: 'DILMUSS' },
@@ -300,7 +300,7 @@ export const en: Content = {
     ],
   },
   contact: {
-    title: ['Have a project where', 'hardware meets software?'],
+    title: ['Contact'],
     body: 'Write to me here, by email or on Telegram.',
     links: { email: 'Email', telegram: 'Telegram', github: 'GitHub', cv: 'Download CV (PDF)' },
     form: {

@@ -4,11 +4,11 @@ export const uz: Content = {
   meta: {
     title: 'Khidirbek Oktyabrov, dasturchi-muhandis',
     description:
-      'Khidirbek Oktyabrov — Toshkentdagi dasturchi-muhandis: qurilma loyihalaydi, proshivka yozadi va 70 dan ortiq do‘konli savdo tarmog‘i ishlaydigan tizimlarni quradi.',
+      'Khidirbek Oktyabrov — Toshkentdagi dasturchi-muhandis: 70 dan ortiq do‘konli savdo tarmog‘i uchun veb-tizimlar quradi, elektron qurilmalar loyihalaydi va ularga proshivka yozadi.',
   },
   bar: {
     work: 'Ishlar',
-    path: 'Yo‘l',
+    path: 'Tajriba',
     contact: 'Aloqa',
     cv: 'CV yuklab olish',
     language: 'Til',
@@ -27,14 +27,14 @@ export const uz: Content = {
   card: { first: 'Khidirbek', last: 'Oktyabrov', role: 'Dasturchi-muhandis' },
   hero: {
     h1: 'Khidirbek Oktyabrov, Toshkentdagi dasturchi-muhandis',
-    thesis: ['Platadan', 'kassagacha.'],
-    lede: 'Qurilma loyihalayman, proshivka yozaman va 70 dan ortiq do‘konli savdo tarmog‘i ishlaydigan tizimlarni quraman.',
+    thesis: ['Veb-tizimlar va elektron', 'qurilmalar yarataman.'],
+    lede: '70 dan ortiq do‘koni bor DILMUSS kiyim-kechak tarmog‘ida ombor tizimi, onlayn do‘kon va keshbek boti ustida ishlayman. Shuningdek, platalar loyihalayman va proshivka yozaman.',
     hint: 'Ko‘rish uchun aylantiring',
   },
   about: {
     lines: [
       'Bu beydjni o‘zim loyihalaganman: platasini, korpusini va proshivkasini.',
-      'Kunduzi DILMUSS’da dasturchi-muhandisman. Bu O‘zbekiston bo‘ylab 70 dan ortiq do‘koni bor kiyim-kechak tarmog‘i. Shu bilan birga sun’iy intellekt bo‘yicha magistraturada o‘qiyman.',
+      'DILMUSS’da dasturchi-muhandis bo‘lib ishlayman va O‘zbekiston Milliy universitetida sun’iy intellekt bo‘yicha magistraturada o‘qiyman.',
     ],
     hint: 'Ichini ochish uchun aylantirishda davom eting.',
   },
@@ -81,11 +81,11 @@ export const uz: Content = {
         body: 'Omborning to‘liq sikli bitta tizimda: kirim, joylashtirish, rezerv bilan terish, ko‘chirish, inventarizatsiya va qo‘l skaneri bilan ishlash.',
       },
       {
-        title: 'Har bir dona skanerdan o‘tadi',
+        title: 'Tovarni donalab kuzatish',
         body: 'Tovar kirimdan to do‘kon qopigacha donalab kuzatiladi. 3D xaritada omborning ikkala qavati yacheykama-yacheyka ko‘rinadi.',
       },
       {
-        title: 'Kassalar bilan bog‘langan',
+        title: 'Kassalar bilan integratsiya',
         body: 'BILLZ POS tizimi bilan ikki tomonlama integratsiya va tovarni do‘konlarga talabga qarab taqsimlaydigan dvigatel. 2026-yil dekabrdan beri ishlab turibdi.',
       },
     ],
@@ -139,7 +139,7 @@ export const uz: Content = {
         body: 'Jamoamizning TEKNOFEST qayig‘i uchun avtonomiya steki. Real vaqtdagi boshqaruv Pixhawk 6X va ArduPilot’da, idrok va rejalashtirish esa ROS 2 ishlaydigan NVIDIA Jetson Orin Nano’da. Ular MAVLink 2.0 orqali bog‘langan.',
       },
       {
-        title: 'Ko‘radi, qaror qiladi, xabar beradi',
+        title: 'Idrok, rejalashtirish va aloqa',
         body: 'LiDAR va kamera ma’lumoti TensorRT bilan tezlashtirilgan YOLOv11n modeli orqali birlashtiriladi, DWA rejalashtiruvchisi to‘siqlarni aylanib o‘tadi. 433 MHz LoRa aloqasi, ikki bosqichli favqulodda o‘chirish va jonli telemetriyali veb yer stansiyasi tizimni to‘ldiradi.',
       },
     ],
@@ -154,8 +154,8 @@ export const uz: Content = {
     },
   },
   outro: {
-    title: 'Film shu yerda tugaydi.',
-    body: 'Boshqa ishlar, bosib o‘tgan yo‘lim va aloqa pastda.',
+    title: 'Asosiy loyihalar shular edi.',
+    body: 'Boshqa ishlar, tajribam va aloqa ma’lumotlari pastda.',
   },
   more: {
     title: 'Boshqa ishlar',
@@ -234,7 +234,7 @@ export const uz: Content = {
     ],
   },
   path: {
-    title: 'Yo‘l',
+    title: 'Tajriba va ta’lim',
     workTitle: 'Ish',
     work: [
       { when: '09/2026 – hozir', role: 'Dasturchi-muhandis', org: 'DILMUSS' },
@@ -296,7 +296,7 @@ export const uz: Content = {
     ],
   },
   contact: {
-    title: ['Qurilma va dastur', 'uchrashadigan loyihangiz bormi?'],
+    title: ['Aloqa'],
     body: 'Shu yerdan, email yoki Telegram orqali yozing.',
     links: { email: 'Email', telegram: 'Telegram', github: 'GitHub', cv: 'CV yuklab olish (PDF)' },
     form: {
