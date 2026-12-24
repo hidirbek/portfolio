@@ -1,0 +1,854 @@
+/* The film: one tall scroll track with a stage that stays on screen. -------- */
+.film {
+  position: relative;
+  height: calc(var(--len) * 100svh);
+}
+
+.film__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+/* A beat is one caption of the film. The clock writes --in, --out and --p. */
+.beat {
+  --in: 0;
+  --out: 0;
+  --p: 0;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  padding: calc(var(--bar-h) + 2vh) var(--pad) calc(var(--hud-h) + 3.5vh);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.beat.is-on {
+  opacity: 1;
+}
+
+/* A veil in the room's own colour keeps the caption readable over the drawing. */
+.beat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--bg-rgb), 0.92) 0%,
+    rgba(var(--bg-rgb), 0.8) 28%,
+    rgba(var(--bg-rgb), 0) 58%
+  );
+  opacity: calc(var(--in) * (1 - var(--out)));
+}
+
+.beat--r::before {
+  transform: scaleX(-1);
+}
+
+.beat--hero::before,
+.beat--outro::before {
+  display: none;
+}
+
+/* Captions that run along the bottom get a veil from below instead. */
+.beat--money::before,
+.beat--retail::before {
+  background: linear-gradient(
+    0deg,
+    rgba(var(--bg-rgb), 0.94) 0%,
+    rgba(var(--bg-rgb), 0.84) 34%,
+    rgba(var(--bg-rgb), 0) 62%
+  );
+}
+
+/* The pipeline runs along the bottom: give it its own veil. */
+.beat--firmware::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  z-index: -1;
+  background: linear-gradient(0deg, var(--bg) 0%, rgba(var(--bg-rgb), 0.9) 48%, rgba(var(--bg-rgb), 0) 100%);
+  opacity: calc(var(--in) * (1 - var(--out)));
+}
+
+.beat__col {
+  max-width: var(--col);
+  justify-self: start;
+}
+
+.beat.is-on .beat__col,
+.beat.is-on .pipe {
+  pointer-events: auto;
+}
+
+/* A caption that is too tall for its screen is set smaller until it fits (film/fit.ts).
+   Its blocks shrink while the column keeps its width, so the lines get longer as well. */
+.beat__col > *,
+.pipe > * {
+  zoom: var(--fit, 1);
+}
+
+.beat--lt .beat__col {
+  align-self: start;
+  margin-top: 5vh;
+}
+
+.beat--lb .beat__col {
+  align-self: end;
+  margin-bottom: 3vh;
+}
+
+.beat--r .beat__col {
+  justify-self: end;
+}
+
+.beat__col--hero {
+  width: 100%;
+  max-width: min(49vw, 60rem);
+}
+
+.beat__col--narrow {
+  max-width: min(27rem, 36vw);
+}
+
+.beat__col--wide {
+  max-width: min(46rem, 58vw);
+}
+
+.beat__col--pair {
+  max-width: min(64rem, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Reveals: each block or line arrives a little after the one before it. */
+.rv,
+.ln > span {
+  --e: clamp(0, calc(var(--in) * 1.8 - var(--i, 0) * 0.16), 1);
+}
+
+.rv {
+  opacity: calc(var(--e) * (1 - var(--out)));
+  transform: translate3d(0, calc((1 - var(--e)) * 1.5rem - var(--out) * 1rem), 0);
+}
+
+.ln {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.06em 0.14em;
+  margin-block: -0.06em -0.14em;
+}
+
+.ln > span {
+  display: block;
+  opacity: calc(1 - var(--out));
+  transform: translate3d(0, calc((1 - var(--e)) * 112% - var(--out) * 18%), 0);
+}
+
+/* Type -------------------------------------------------------------------- */
+.thesis {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.012em;
+  margin: 0.14em 0 0.3em;
+}
+
+.thesis .ln {
+  padding-block: 0.03em 0.12em;
+  margin-block: -0.03em -0.12em;
+}
+
+.thesis__t {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.t-name {
+  font: 600 1.08rem/1.3 var(--ff-data);
+  letter-spacing: 0.005em;
+}
+
+.t-title {
+  font: 700 clamp(2.5rem, 1.9rem + 3vw, 4.9rem) / 0.95 var(--ff-display);
+  letter-spacing: -0.004em;
+  text-wrap: balance;
+}
+
+.t-title--xl {
+  font-size: clamp(3rem, 1.8rem + 6vw, 8.2rem);
+  line-height: 0.9;
+}
+
+.t-big {
+  font: 700 clamp(2.3rem, 1.7rem + 2.9vw, 4.5rem) / 0.98 var(--ff-display);
+  text-wrap: balance;
+}
+
+.t-lede {
+  font-size: clamp(1.14rem, 1.02rem + 0.5vw, 1.4rem);
+  line-height: 1.42;
+  max-width: 29em;
+}
+
+.t-body {
+  max-width: 33em;
+}
+
+.t-kind {
+  font: 600 1.12rem/1.3 var(--ff-data);
+  color: var(--accent);
+}
+
+.t-note {
+  font-size: 1rem;
+  color: var(--ink-2);
+  max-width: 33em;
+}
+
+.t-stack {
+  font: 500 0.96rem/1.45 var(--ff-data);
+  color: var(--ink-2);
+  max-width: 36em;
+}
+
+.t-title + .rv,
+.t-big + .rv {
+  margin-top: 1.05rem;
+}
+
+.rv + .rv {
+  margin-top: 0.85rem;
+}
+
+/* Hero hint */
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font: 600 0.98rem/1 var(--ff-data);
+  margin-top: 1.5rem !important;
+}
+
+.hint__line {
+  width: 2.75rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  animation: hint 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes hint {
+  0% {
+    transform: scaleX(0);
+  }
+  55% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Facts: a value with its name underneath. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  gap: 1rem 2.6rem;
+  margin-top: 1.5rem !important;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.2rem;
+}
+
+.facts dt {
+  font: 500 0.92rem/1.25 var(--ff-data);
+  color: var(--ink-2);
+}
+
+.facts dd {
+  font: 700 2.05rem/1 var(--ff-display);
+  letter-spacing: 0.004em;
+}
+
+.facts--two {
+  grid-template-columns: 1fr;
+}
+
+/* Firmware pipeline: five pads on one trace. */
+.pipe {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: calc(var(--hud-h) + 4.5vh);
+}
+
+.pipe__steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.pipe__step {
+  /* --k is the progress at which this step starts. */
+  --a: clamp(0, calc((var(--p) - var(--k)) * 14), 1);
+  --s: clamp(0, calc((var(--p) - var(--k)) / 0.17), 1);
+  position: relative;
+  padding: 1.55rem 1.25rem 0 0;
+  opacity: calc(0.45 + var(--a) * 0.55);
+}
+
+.pipe__step::before,
+.pipe__step::after {
+  content: '';
+  position: absolute;
+  top: 0.42rem;
+  left: 0.9rem;
+  right: 0;
+  height: 1px;
+  background: rgba(var(--ink-rgb), 0.3);
+}
+
+.pipe__step::after {
+  background: var(--accent);
+  transform: scaleX(var(--s));
+  transform-origin: 0 50%;
+}
+
+.pipe__step:last-child::before,
+.pipe__step:last-child::after {
+  display: none;
+}
+
+.pipe__pad {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: rgba(var(--accent-rgb), var(--a));
+  box-shadow: 0 0 0 calc(var(--a) * 5px) rgba(var(--accent-rgb), 0.2);
+}
+
+.pipe__text {
+  display: block;
+}
+
+.pipe__name {
+  display: block;
+  font: 600 1.2rem/1.15 var(--ff-data);
+}
+
+.pipe__detail {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+  max-width: 15em;
+}
+
+.pipe__tail {
+  margin-top: 1.15rem;
+  font-size: 0.98rem;
+  color: var(--ink-2);
+  opacity: clamp(0, calc((var(--p) - 0.84) * 9), 1);
+}
+
+/* Callouts that point into the 3D scene. ----------------------------------- */
+.tags {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* The scene places each one: --lx/--ly is the label's corner, --len/--ang its lead, all from the anchor. */
+.tag {
+  --on: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  color: var(--ink);
+  will-change: transform;
+}
+
+.tag.is-on,
+.chip.is-on {
+  visibility: visible;
+}
+
+.tag__dot {
+  position: absolute;
+  left: -3.5px;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.28);
+  transform: scale(var(--on));
+}
+
+.tag__lead {
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  width: 1px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: 0 50%;
+  transform: rotate(calc(var(--ang, -45) * 1deg)) scaleX(calc(var(--len, 0) * var(--on)));
+}
+
+.tag__label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+  font: 600 0.95rem/1 var(--ff-data);
+  padding: 0.28rem 0.4rem 0.34rem;
+  border-bottom: 1px solid currentColor;
+  /* A plate in the room's colour, so the drawing behind never runs through the words. */
+  background: rgba(var(--bg-rgb), 0.8);
+  transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px));
+}
+
+/* The words unroll away from the anchor. */
+.tag--ne .tag__label,
+.tag--se .tag__label {
+  clip-path: inset(-0.6rem calc((1 - var(--on)) * 100%) -2px 0);
+}
+
+.tag--nw .tag__label,
+.tag--sw .tag__label {
+  clip-path: inset(-0.6rem 0 -2px calc((1 - var(--on)) * 100%));
+}
+
+/* Notification chips next to the phone. */
+.chip {
+  --on: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  padding: 0.62rem 0.9rem;
+  border-radius: 0.8rem 0.8rem 0.8rem 0.2rem;
+  background: var(--card-white);
+  color: var(--charcoal);
+  font: 600 1rem/1 var(--ff-data);
+  white-space: nowrap;
+  opacity: var(--on);
+  scale: calc(0.82 + var(--on) * 0.18);
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+
+/* Playhead ---------------------------------------------------------------- */
+.hud {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  padding: 0 var(--pad) max(1.1rem, env(safe-area-inset-bottom));
+  color: var(--ink);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.hud.is-hidden {
+  opacity: 0;
+  transform: translateY(60%);
+  pointer-events: none;
+}
+
+.hud__list {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.hud__item {
+  flex: var(--w) 1 0;
+  min-width: 0;
+}
+
+.hud__btn {
+  appearance: none;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 0.55rem 0 0.35rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hud__name {
+  display: block;
+  margin-bottom: 0.55rem;
+  font: 600 0.92rem/1 var(--ff-data);
+  white-space: nowrap;
+  opacity: 0.5;
+  transition: opacity 0.2s ease;
+}
+
+.hud__item.is-current .hud__name,
+.hud__btn:hover .hud__name,
+.hud__btn:focus-visible .hud__name {
+  opacity: 1;
+}
+
+.hud__track {
+  display: block;
+  position: relative;
+  height: 2px;
+  background: rgba(var(--ink-rgb), 0.24);
+  overflow: hidden;
+}
+
+.hud__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(var(--f, 0));
+  transform-origin: 0 50%;
+}
+
+/* Stacked: upright screens, and narrow windows that are not much wider than tall. The picture
+   takes the top, the caption the bottom. The same test lives in film/layout.ts. */
+@media (max-aspect-ratio: 10/11), (max-width: 760px) and (max-aspect-ratio: 13/10) {
+  :root {
+    --col: 100%;
+    --hud-h: 3.2rem;
+  }
+
+  .beat {
+    align-items: end;
+    padding-top: calc(var(--bar-h) + 1vh);
+    padding-bottom: calc(var(--hud-h) + 1.4rem);
+  }
+
+  .beat::before,
+  .beat--r::before {
+    transform: none;
+    background: linear-gradient(
+      0deg,
+      rgba(var(--bg-rgb), 0.96) 0%,
+      rgba(var(--bg-rgb), 0.86) 36%,
+      rgba(var(--bg-rgb), 0) 66%
+    );
+  }
+
+  .beat .beat__col {
+    max-width: none;
+    width: 100%;
+    justify-self: stretch;
+    align-self: end;
+    margin: 0;
+  }
+
+  .beat__col--pair {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .t-title {
+    font-size: clamp(2.2rem, 9.4vw, 3.4rem);
+  }
+
+  .t-title--xl {
+    font-size: clamp(2.7rem, 12.5vw, 4.6rem);
+  }
+
+  .t-big {
+    font-size: clamp(2rem, 8.4vw, 3rem);
+  }
+
+  .t-body,
+  .t-note {
+    font-size: 1rem;
+    line-height: 1.48;
+  }
+
+  .t-stack {
+    display: none;
+  }
+
+  .facts {
+    gap: 0.7rem 1.8rem;
+    margin-top: 1rem !important;
+  }
+
+  .facts dd {
+    font-size: 1.6rem;
+  }
+
+  /* The pipeline folds into the caption, as a stepper (below). */
+  .beat--firmware {
+    grid-template-rows: 1fr auto;
+    row-gap: 0.9rem;
+  }
+
+  .pipe {
+    position: static;
+  }
+
+  .tag__label {
+    font-size: 0.8rem;
+  }
+
+  .chip {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .hud__name {
+    visibility: hidden;
+  }
+
+  .hud__item.is-current .hud__name {
+    visibility: visible;
+  }
+
+  .hud__item:nth-last-child(-n + 1).is-current .hud__name {
+    direction: rtl;
+  }
+}
+
+/* Wherever room is short the pipeline becomes a stepper: five pads in a row, and one line
+   of words under them that says what the step the sound is in does. */
+@media (max-aspect-ratio: 10/11), (max-width: 760px) and (max-aspect-ratio: 13/10), (max-height: 520px) {
+  .pipe__steps {
+    padding-bottom: 4.9rem;
+  }
+
+  .pipe__step {
+    height: 0.9rem;
+    padding: 0;
+    opacity: 1;
+  }
+
+  .pipe__text {
+    position: absolute;
+    top: 1.5rem;
+    left: calc(var(--n) * -100%);
+    width: 500%;
+    opacity: calc(var(--a) * (1 - clamp(0, calc((var(--p) - var(--k2)) * 14), 1)));
+  }
+
+  .pipe__name {
+    font-size: 1.12rem;
+  }
+
+  .pipe__detail {
+    max-width: none;
+  }
+
+  .pipe__tail {
+    display: none;
+  }
+}
+
+/* A phone on its side: the caption stays beside the picture, with tighter chrome and type. */
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) {
+  :root {
+    --bar-h: 3.25rem;
+    --hud-h: 2.6rem;
+    --col: min(34rem, 47vw);
+  }
+
+  .beat__col--narrow {
+    max-width: min(27rem, 42vw);
+  }
+
+  /* The caption takes more of the width here, so its veil reaches further too. */
+  .beat:not(.beat--money, .beat--retail)::before {
+    background: linear-gradient(
+      90deg,
+      rgba(var(--bg-rgb), 0.92) 0%,
+      rgba(var(--bg-rgb), 0.84) 36%,
+      rgba(var(--bg-rgb), 0) 68%
+    );
+  }
+
+  .t-title {
+    font-size: clamp(1.8rem, 9vh, 2.7rem);
+  }
+
+  .t-title--xl {
+    font-size: clamp(2.3rem, 13vh, 3.8rem);
+  }
+
+  .t-big {
+    font-size: clamp(1.7rem, 8.4vh, 2.5rem);
+  }
+
+  .t-lede {
+    font-size: 1.06rem;
+    line-height: 1.38;
+  }
+
+  .t-note {
+    font-size: 0.94rem;
+  }
+
+  .t-stack {
+    display: none;
+  }
+
+  .t-title + .rv,
+  .t-big + .rv {
+    margin-top: 0.7rem;
+  }
+
+  .rv + .rv {
+    margin-top: 0.55rem;
+  }
+
+  .hint {
+    margin-top: 0.9rem !important;
+  }
+
+  .facts {
+    gap: 0.5rem 1.8rem;
+    margin-top: 0.8rem !important;
+  }
+
+  .facts dd {
+    font-size: 1.45rem;
+  }
+
+  /* One line under the pads: the step's name, then what it does. */
+  .pipe__steps {
+    padding-bottom: 2.3rem;
+  }
+
+  .pipe__name,
+  .pipe__detail {
+    display: inline;
+  }
+
+  .pipe__name {
+    margin-right: 0.6rem;
+  }
+
+  .tag__label {
+    font-size: 0.8rem;
+  }
+
+  .chip {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.7rem;
+  }
+
+  .hud {
+    padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
+  }
+
+  .hud__btn {
+    padding: 0.35rem 0 0.3rem;
+  }
+
+  .hud__name {
+    margin-bottom: 0.4rem;
+    font-size: 0.84rem;
+  }
+}
+
+/* Without WebGL the film becomes an ordinary page. -------------------------- */
+html.no-webgl .film {
+  height: auto;
+}
+
+html.no-webgl .film__stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+  padding: calc(var(--bar-h) + 2rem) 0 2rem;
+}
+
+html.no-webgl .beat {
+  --in: 1 !important;
+  --out: 0 !important;
+  --p: 1 !important;
+  --fit: 1 !important;
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  pointer-events: auto;
+  padding-block: clamp(2rem, 6vh, 4rem);
+}
+
+html.no-webgl .beat::before,
+html.no-webgl .tags,
+html.no-webgl .hud,
+html.no-webgl .hint {
+  display: none;
+}
+
+html.no-webgl .beat .beat__col {
+  justify-self: start;
+  align-self: start;
+  margin: 0;
+}
+
+html.no-webgl .pipe {
+  position: static;
+  margin-top: 2rem;
+}
+
+html.no-webgl .pipe__steps {
+  padding-bottom: 0;
+}
+
+html.no-webgl .pipe__step {
+  height: auto;
+  padding: 1.55rem 1.25rem 0 0;
+}
+
+html.no-webgl .pipe__text {
+  position: static;
+  width: auto;
+  opacity: 1;
+}
+
+/* On a small screen the five steps become a list. */
+@media (max-aspect-ratio: 10/11), (max-width: 760px) and (max-aspect-ratio: 13/10) {
+  html.no-webgl .pipe__steps {
+    grid-template-columns: 1fr;
+    row-gap: 0.9rem;
+  }
+
+  html.no-webgl .pipe__step {
+    padding: 0 0 0 1.6rem;
+  }
+
+  html.no-webgl .pipe__step::before,
+  html.no-webgl .pipe__step::after {
+    display: none;
+  }
+
+  html.no-webgl .pipe__pad {
+    top: 0.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint__line {
+    animation: none;
+  }
+}

@@ -1,0 +1,349 @@
+/* The document part, after the film. --------------------------------------- */
+.sheet {
+  position: relative;
+  background: var(--bg);
+  padding-bottom: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.doc {
+  position: relative;
+  padding: clamp(4.5rem, 12vh, 8.5rem) var(--pad) 0;
+  max-width: 96rem;
+}
+
+.doc__title {
+  font: 800 clamp(3.4rem, 2rem + 7vw, 8.6rem) / 0.88 var(--ff-display);
+  letter-spacing: -0.01em;
+  margin-bottom: clamp(1.75rem, 5vh, 3.5rem);
+}
+
+.doc__sub {
+  font: 700 clamp(2.3rem, 1.6rem + 2.8vw, 4rem) / 0.95 var(--ff-display);
+  margin: clamp(3.5rem, 9vh, 6rem) 0 1.25rem;
+}
+
+/* Index of work */
+.index + .index {
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+}
+
+.index__title {
+  font: 600 1.08rem/1.3 var(--ff-data);
+  padding-bottom: 0.7rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.index__row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6.5fr) minmax(0, 3.5fr);
+  gap: 0.6rem clamp(1.25rem, 3vw, 3rem);
+  align-items: baseline;
+  padding: 1.2rem 0 1.35rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.index__name {
+  margin: 0;
+  font: 700 clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem) / 1 var(--ff-display);
+  letter-spacing: 0.004em;
+}
+
+.index__what {
+  max-width: 40em;
+}
+
+.index__what a {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.index__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font: 500 0.98rem/1.4 var(--ff-data);
+  color: var(--ink-2);
+}
+
+.index__when {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Path */
+.path {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 2.5rem clamp(2rem, 6vw, 6.5rem);
+  align-items: start;
+}
+
+.path__side .index__title:not(:first-child) {
+  margin-top: 2.6rem;
+}
+
+.rows__row,
+.pairs > div {
+  display: grid;
+  grid-template-columns: 9.6rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.rows__when,
+.pairs dt {
+  font: 500 1rem/1.6 var(--ff-data);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+.rows__what strong {
+  display: block;
+  font-weight: 600;
+}
+
+.rows__org,
+.rows__note {
+  display: block;
+}
+
+.rows__note {
+  font-size: 0.97rem;
+  color: var(--ink-2);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem clamp(1.5rem, 3vw, 3rem);
+  padding-top: 1.15rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+.tools dt {
+  font: 600 1.08rem/1.3 var(--ff-data);
+  margin-bottom: 0.45rem;
+}
+
+.tools dd {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Contact */
+.contact {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding-top: clamp(4rem, 10vh, 6.5rem);
+  padding-bottom: clamp(3rem, 7vh, 5rem);
+}
+
+.contact__main {
+  /* The badge comes back on the right; the form keeps to the left. */
+  max-width: min(47rem, 57vw);
+}
+
+.contact__title {
+  font-size: clamp(2.9rem, 1.7rem + 4.6vw, 6.2rem);
+  line-height: 0.9;
+  margin-bottom: 1.25rem;
+  text-wrap: balance;
+}
+
+.contact__body {
+  font-size: clamp(1.14rem, 1.02rem + 0.5vw, 1.4rem);
+}
+
+.links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 2.75rem);
+  margin: 2rem 0 2.4rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+.links li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.links span {
+  font: 500 1rem/1.4 var(--ff-data);
+  color: var(--ink-2);
+}
+
+.links a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.form {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.form__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.42rem;
+  font: 600 1rem/1.2 var(--ff-data);
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: rgba(var(--ink-rgb), 0.045);
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 3px 3px 0 0;
+  padding: 0.72rem 0.8rem;
+}
+
+.field textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.field.has-error input,
+.field.has-error textarea {
+  border-bottom-color: #b3261e;
+}
+
+.field__error,
+.form__fail {
+  color: #b3261e;
+  font-size: 0.97rem;
+}
+
+.field__error {
+  margin-top: 0.4rem;
+}
+
+.form__trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form__foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.form__fail:empty {
+  display: none;
+}
+
+.btn {
+  appearance: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 1.08rem/1 var(--ff-data);
+  padding: 0.95rem 1.55rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.btn--ghost {
+  background: none;
+  color: var(--ink);
+}
+
+.btn--ghost:hover,
+.btn--ghost:focus-visible {
+  color: var(--bg);
+}
+
+.sent {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+  padding: 1.4rem 0;
+  border-top: 1.5px solid var(--ink);
+  font-size: clamp(1.14rem, 1.02rem + 0.5vw, 1.4rem);
+}
+
+.foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 3rem;
+  padding: 1.5rem var(--pad) calc(1.75rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--rule);
+  font: 500 0.98rem/1.45 var(--ff-data);
+  color: var(--ink-2);
+}
+
+@media (max-width: 900px) {
+  .index__row {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .path,
+  .tools {
+    grid-template-columns: 1fr;
+  }
+
+  .tools {
+    gap: 1.25rem;
+  }
+
+  .contact__main {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .rows__row,
+  .pairs > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .links,
+  .form__pair {
+    grid-template-columns: 1fr;
+  }
+}

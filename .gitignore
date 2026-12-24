@@ -1,0 +1,22 @@
+node_modules/
+dist/
+
+# The upload package made by "npm run pack"
+deploy/
+.env
+.env.*
+!.env.example
+
+# Messages sent through the contact form
+data/
+
+# Personal downloads folder that lives next to the project: never commit it
+Загрузки/
+
+# Editor, assistant and system files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

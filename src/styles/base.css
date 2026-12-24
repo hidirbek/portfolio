@@ -1,0 +1,230 @@
+/* Tokens ------------------------------------------------------------------ */
+:root {
+  /* The three rooms change these while the film plays; see src/film/rooms.ts. */
+  --bg-rgb: 243, 244, 240;
+  --ink-rgb: 27, 29, 30;
+  --accent-rgb: 27, 47, 209;
+
+  --bg: rgb(var(--bg-rgb));
+  --ink: rgb(var(--ink-rgb));
+  --accent: rgb(var(--accent-rgb));
+  --ink-2: rgba(var(--ink-rgb), 0.74);
+  --ink-3: rgba(var(--ink-rgb), 0.5);
+  --rule: rgba(var(--ink-rgb), 0.2);
+
+  /* Fixed colours of the objects themselves. */
+  --card-white: #f3f4f0;
+  --charcoal: #1b1d1e;
+  --ultramarine: #1b2fd1;
+
+  /* One family, three widths. */
+  --ff-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --ff-data: 'Sofia Sans Condensed Variable', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --ff-text: 'Sofia Sans Variable', system-ui, 'Segoe UI', sans-serif;
+
+  --pad: clamp(1.25rem, 4.4vw, 4.75rem);
+  --bar-h: 4.25rem;
+  --hud-h: 3.6rem;
+  --col: min(33rem, 41vw);
+}
+
+/* Base -------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-3) transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font: 400 1.0625rem/1.55 var(--ff-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The 3D stage sits behind everything and never takes a click. */
+.stage3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stage3d canvas {
+  display: block;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+}
+
+/* Top bar ----------------------------------------------------------------- */
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2.4vw, 2.2rem);
+  padding: 0 var(--pad);
+  padding-top: env(safe-area-inset-top);
+  color: var(--ink);
+}
+
+.bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.75rem 0;
+  z-index: -1;
+  background: linear-gradient(var(--bg) 52%, rgba(var(--bg-rgb), 0));
+  pointer-events: none;
+}
+
+.bar__name {
+  margin-right: auto;
+  font: 700 1.5rem/1 var(--ff-display);
+  letter-spacing: 0.012em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bar__nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.9rem);
+  font: 600 1rem/1 var(--ff-data);
+}
+
+.bar__nav a {
+  text-decoration: none;
+  padding: 0.5rem 0;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.25s ease;
+}
+
+.bar__nav a:hover,
+.bar__nav a:focus-visible {
+  background-size: 100% 1px;
+}
+
+.bar__nav .bar__cv {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.bar__nav .bar__cv:hover,
+.bar__nav .bar__cv:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.bar__lang {
+  display: flex;
+  gap: 0.1rem;
+  font: 600 0.92rem/1 var(--ff-data);
+}
+
+.bar__lang button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0.5rem 0.4rem;
+  cursor: pointer;
+  opacity: 0.5;
+  border-bottom: 1px solid transparent;
+}
+
+.bar__lang button:hover {
+  opacity: 1;
+}
+
+.bar__lang button[aria-pressed='true'] {
+  opacity: 1;
+  border-bottom-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  .bar__nav a:not(.bar__cv) {
+    display: none;
+  }
+  .bar__nav .bar__cv {
+    padding: 0.42rem 0.7rem;
+    font-size: 0.92rem;
+  }
+  .bar__name {
+    font-size: 1.32rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .bar__nav {
+    display: none;
+  }
+}

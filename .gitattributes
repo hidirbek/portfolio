@@ -1,0 +1,8 @@
+# One line ending everywhere, whatever the machine's git settings say.
+* text=auto eol=lf
+
+*.glb binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.woff2 binary
