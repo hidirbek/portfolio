@@ -45,8 +45,14 @@ Files the page uses:
 | `public/img/khidirbek.jpg`              | The photo on the badge's name card                   |
 | `public/models/badge.glb`               | The badge: case, board, battery                      |
 | `public/og.png`                         | Picture shown when the link is shared (1200 × 630)   |
+| `public/favicon.svg`                    | The site's logo, shown in the browser tab            |
+| `public/favicon.ico`                    | The same logo for browsers that cannot show an SVG   |
+| `public/apple-touch-icon.png`           | The same logo for a phone's home screen (180 × 180)  |
 
 `og.png` is a screenshot of the first screen. Retake it if the opening lines change.
+
+`favicon.ico` and `apple-touch-icon.png` are pictures of `favicon.svg`. If the logo changes, make them again
+and raise the number in `favicon.svg?v=` in `index.html`, so browsers fetch the new one instead of a saved copy.
 
 ## Tune the film
 
