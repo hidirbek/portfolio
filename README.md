@@ -27,6 +27,7 @@ command is all you need while working.
 | `npm start`         | Serves `dist/` and the API with Node (port 3000)          |
 | `npm run preview`   | Build, then start                                         |
 | `npm run pack`      | Build, then make the upload package in `deploy/`          |
+| `npm run ship`      | Pack, upload to a Docker server, restart the container    |
 | `npm run typecheck` | TypeScript check                                          |
 
 ## Change the content
@@ -126,7 +127,7 @@ For a machine where a Caddy container already provides HTTPS and shares a Docker
 named `proxy` with the applications behind it:
 
 ```
-bash scripts/ship.sh root@your-server
+npm run ship root@your-server
 ```
 
 It builds the package, uploads it to `/opt/portfolio` and starts one container named
@@ -158,7 +159,7 @@ index.html            page shell and meta tags
 app.cjs               startup file for hosting panels (loads server/index.js)
 docker/               Dockerfile and compose file that go into the upload package
 scripts/pack.mjs      makes the upload package
-scripts/ship.sh       uploads the package to a Docker server and restarts the container
+scripts/ship.mjs      uploads the package to a Docker server and restarts the container
 server/               Express: api.js (contact form), index.js (serves dist/)
 src/content/          all text, three languages
 src/film/             scroll clock, timeline, captions, labels, top bar, chapter line

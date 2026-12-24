@@ -13,6 +13,7 @@
     "start": "node server/index.js",
     "preview": "vite build && node server/index.js",
     "pack": "vite build && node scripts/pack.mjs",
+    "ship": "node scripts/ship.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

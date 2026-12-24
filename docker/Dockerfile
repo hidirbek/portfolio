@@ -1,6 +1,8 @@
 # Image for the upload package ("npm run pack"): the built site and the server, nothing else.
 # The build context is the package itself, so nothing is compiled here.
 FROM node:24-alpine
+# Marks the images of this site, so an update can clear its own old ones and nobody else's.
+LABEL uz.khidirbek.portfolio="site"
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
