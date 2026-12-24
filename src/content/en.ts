@@ -4,7 +4,7 @@ export const en: Content = {
   meta: {
     title: 'Khidirbek Oktyabrov, software engineer',
     description:
-      'Khidirbek Oktyabrov is a software engineer in Tashkent. He builds web systems for a 70+ store retail chain and designs electronic devices and their firmware.',
+      'Khidirbek Oktyabrov is a software engineer who builds web systems for a 70+ store retail chain and designs electronic devices and their firmware.',
   },
   bar: {
     work: 'Work',
@@ -26,7 +26,7 @@ export const en: Content = {
   },
   card: { first: 'Khidirbek', last: 'Oktyabrov', role: 'Software Engineer' },
   hero: {
-    h1: 'Khidirbek Oktyabrov, software engineer in Tashkent',
+    h1: 'Khidirbek Oktyabrov, software engineer',
     thesis: ['I build web systems', 'and electronic devices.'],
     lede: 'At DILMUSS, a chain of 70+ clothing stores, I work on the warehouse system, the online shop and the loyalty bot. I also design circuit boards and write firmware.',
     hint: 'Scroll to play',

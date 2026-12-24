@@ -4,7 +4,7 @@ export const uz: Content = {
   meta: {
     title: 'Khidirbek Oktyabrov, dasturchi-muhandis',
     description:
-      'Khidirbek Oktyabrov — Toshkentdagi dasturchi-muhandis: 70 dan ortiq do‘konli savdo tarmog‘i uchun veb-tizimlar quradi, elektron qurilmalar loyihalaydi va ularga proshivka yozadi.',
+      'Khidirbek Oktyabrov — dasturchi-muhandis: 70 dan ortiq do‘konli savdo tarmog‘i uchun veb-tizimlar quradi, elektron qurilmalar loyihalaydi va ularga proshivka yozadi.',
   },
   bar: {
     work: 'Ishlar',
@@ -26,7 +26,7 @@ export const uz: Content = {
   },
   card: { first: 'Khidirbek', last: 'Oktyabrov', role: 'Dasturchi-muhandis' },
   hero: {
-    h1: 'Khidirbek Oktyabrov, Toshkentdagi dasturchi-muhandis',
+    h1: 'Khidirbek Oktyabrov, dasturchi-muhandis',
     thesis: ['Veb-tizimlar va elektron', 'qurilmalar yarataman.'],
     lede: '70 dan ortiq do‘koni bor DILMUSS kiyim-kechak tarmog‘ida ombor tizimi, onlayn do‘kon va keshbek boti ustida ishlayman. Shuningdek, platalar loyihalayman va proshivka yozaman.',
     hint: 'Ko‘rish uchun aylantiring',
