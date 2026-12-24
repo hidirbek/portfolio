@@ -21,7 +21,7 @@ export default defineConfig({
   optimizeDeps: { entries: ['index.html'] },
   server: {
     port: 5173,
-    watch: { ignored: ['**/Загрузки/**', '**/data/**', '**/dist/**'] },
+    watch: { ignored: ['**/Загрузки/**', '**/data/**', '**/dist/**', '**/deploy/**'] },
     // The dev server hands out any file under the project folder by default.
     // The downloads folder and the saved contact messages are not part of the site: refuse them.
     fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/Загрузки/**', 'messages.jsonl'] },

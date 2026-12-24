@@ -22,7 +22,8 @@ if (!existsSync(path.join(dist, 'index.html'))) {
 
 const app = express();
 app.disable('x-powered-by');
-// Behind Caddy or nginx set TRUST_PROXY=1 so the rate limit sees the visitor's address.
+// Behind a web server (Caddy, nginx, a hosting panel) set TRUST_PROXY=1 so the rate limit
+// sees the visitor's address.
 if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 
 app.use((_req, res, next) => {
@@ -32,12 +33,22 @@ app.use((_req, res, next) => {
   next();
 });
 
-// One address for the site: www.example.com answers with a redirect to example.com.
-app.use((req, res, next) => {
-  const host = req.hostname ?? '';
-  if (!/^www\.[a-z0-9.-]+$/i.test(host)) return next();
-  res.redirect(301, `https://${host.slice(4)}${req.originalUrl}`);
-});
+const indexHtml = readFileSync(path.join(dist, 'index.html'), 'utf8');
+
+// One address for the site. It is written once, in the page's canonical link; a request for
+// www.<that host> is answered with a redirect to it. The target never comes from the request.
+let site = null;
+try {
+  site = new URL(indexHtml.match(/<link[^>]+rel="canonical"[^>]*href="([^"]+)"/i)?.[1] ?? '');
+} catch {
+  // no canonical link in the page: no redirect
+}
+if (site) {
+  app.use((req, res, next) => {
+    if (req.hostname !== `www.${site.hostname}`) return next();
+    res.redirect(301, `${site.origin}${req.originalUrl}`);
+  });
+}
 
 app.use('/api', createApi());
 app.use(compression());
@@ -52,13 +63,14 @@ app.use(
   }),
 );
 
-const indexHtml = readFileSync(path.join(dist, 'index.html'), 'utf8');
 app.get(/.*/, (_req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
   res.type('html').send(indexHtml);
 });
 
+// A hosting panel may pick the port (or a socket) itself, whatever is asked for here.
 const port = Number(process.env.PORT) || 3000;
-app.listen(port, () => {
-  console.log(`Portfolio is running at http://localhost:${port}`);
+const server = app.listen(port, () => {
+  const at = server.address();
+  console.log(at && typeof at === 'object' ? `Portfolio is running at http://localhost:${at.port}` : 'Portfolio is running');
 });

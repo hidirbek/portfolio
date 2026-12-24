@@ -26,6 +26,7 @@ command is all you need while working.
 | `npm run build`     | Builds the site into `dist/`                              |
 | `npm start`         | Serves `dist/` and the API with Node (port 3000)          |
 | `npm run preview`   | Build, then start                                         |
+| `npm run pack`      | Build, then make the upload package in `deploy/`          |
 | `npm run typecheck` | TypeScript check                                          |
 
 ## Change the content
@@ -82,30 +83,85 @@ All optional, read from `.env` by `npm start`:
 | `PORT`               | Port for `npm start`, 3000 by default                                   |
 | `TELEGRAM_BOT_TOKEN` | Bot token from @BotFather                                               |
 | `TELEGRAM_CHAT_ID`   | Chat that receives the messages                                         |
-| `TRUST_PROXY`        | Set to `1` behind Caddy or nginx, so the rate limit sees real addresses |
+| `TRUST_PROXY`        | Set to `1` behind a web server, so the rate limit sees real addresses   |
 | `DATA_DIR`           | Where `messages.jsonl` is kept, `./data` by default                     |
 
 ## Put it online
 
-Any host that runs Node works (a VPS, Render, Railway and the like):
+The site's address, `https://khidirbek.uz`, is written in `index.html` (the canonical link,
+`og:url` and `og:image`). Change it there if the domain changes. The server reads the
+canonical link from the built page and answers requests for `www.` with a redirect to it.
+
+Any host that runs Node 20 or newer works. Make the package first:
 
 ```
-npm ci
-npm run build
-npm start
+npm run pack
 ```
 
-Set `TRUST_PROXY=1` if a reverse proxy sits in front. Keep `data/` on a disk that survives
-restarts, or point `DATA_DIR` at one.
+It leaves `deploy/khidirbek-uz.zip`: the built site, the server code and a `package.json`
+that lists only the two packages the server needs. Nothing is built on the server.
 
-The address of the site, `https://khidirbek.uz`, is written in `index.html` (the canonical
-link, `og:url` and `og:image`). Change it there if the domain changes. Requests for
-`www.` are answered with a redirect to the bare domain.
+A host that builds from the repository itself needs no package: `npm ci`, `npm run build`,
+then `npm start`.
+
+### cPanel hosting with "Setup Node.js App"
+
+1. In File Manager make a folder next to `public_html`, for example `portfolio`. Upload the
+   zip into it and extract it there.
+2. Open Setup Node.js App and create an application: Node.js 22 or newer, mode Production,
+   application root `portfolio`, application URL `khidirbek.uz`, startup file `app.cjs`.
+3. Press Run NPM Install, then Restart.
+4. Turn on the free SSL certificate for the domain and Force HTTPS Redirect.
+5. Copy `.env.example` to `.env` in the same folder and set `TRUST_PROXY=1`. For Telegram
+   forwarding fill in the bot token and chat id too. Restart.
+
+If the hosting's placeholder page shows instead of the site, delete the placeholder index
+file from `public_html`. To update the site later: `npm run pack` again, upload and extract
+over the old files (leave `data/` and `.env` alone), restart.
+
+### A VPS
+
+Extract the package to `/srv/portfolio`, run `npm install --omit=dev` there, put
+`TRUST_PROXY=1` into `.env`, and keep it running with systemd behind Caddy, which gets the
+certificate by itself:
+
+```
+# /etc/systemd/system/portfolio.service
+[Unit]
+Description=Portfolio
+After=network.target
+
+[Service]
+WorkingDirectory=/srv/portfolio
+ExecStart=/usr/bin/node server/index.js
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```
+# /etc/caddy/Caddyfile
+khidirbek.uz, www.khidirbek.uz {
+	reverse_proxy localhost:3000
+}
+```
+
+The service user must be able to write to `/srv/portfolio/data`, where the contact form's
+messages are kept (or point `DATA_DIR` somewhere else).
+
+### DNS
+
+With hosting from the registrar the domain only needs the hosting's name servers. For a
+VPS add two A records, `@` and `www`, with the server's address.
 
 ## Layout of the project
 
 ```
 index.html            page shell and meta tags
+app.cjs               startup file for hosting panels (loads server/index.js)
+scripts/pack.mjs      makes the upload package
 server/               Express: api.js (contact form), index.js (serves dist/)
 src/content/          all text, three languages
 src/film/             scroll clock, timeline, captions, labels, top bar, chapter line
