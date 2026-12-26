@@ -35,6 +35,22 @@ app.use((_req, res, next) => {
 
 const indexHtml = readFileSync(path.join(dist, 'index.html'), 'utf8');
 
+// Yandex Metrica draws its click map over the page itself, opened in a frame on Metrica's own
+// sites. When the page carries the counter, those sites may frame it; anyone else is still
+// refused. Browsers follow this policy instead of X-Frame-Options when both are sent.
+// The addresses are the ones Metrica's help lists for "frame-ancestors" and for the click map.
+const METRIKA_SITES = [
+  'webvisor.com *.webvisor.com',
+  'metrika.yandex.ru metrika.yandex.by metrika.yandex.kz metrika.yandex.uz metrika.yandex.com metrika.yandex.com.tr',
+  'metrica.yandex.ru metrica.yandex.by metrica.yandex.kz metrica.yandex.com metrica.yandex.com.tr',
+  'analytics.yandex.ru analytics.yandex.by analytics.yandex.kz analytics.yandex.com analytics.yandex.com.tr',
+  'metr.yandex.ru metr.yandex.by metr.yandex.kz metr.yandex.com metr.yandex.com.tr',
+  'metrika.yandex metrica.yandex metrika.ya.ru metrica.ya.ru',
+];
+const framePolicy = indexHtml.includes('https://mc.yandex.ru/metrika/tag.js')
+  ? `frame-ancestors 'self' ${METRIKA_SITES.join(' ')}`
+  : null;
+
 // One address for the site. It is written once, in the page's canonical link; a request for
 // www.<that host> is answered with a redirect to it. The target never comes from the request.
 let site = null;
@@ -65,6 +81,7 @@ app.use(
 
 app.get(/.*/, (_req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
+  if (framePolicy) res.setHeader('Content-Security-Policy', framePolicy);
   res.type('html').send(indexHtml);
 });
 

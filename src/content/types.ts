@@ -86,7 +86,12 @@ export interface Content {
       };
     };
   };
-  footer: { rights: string; colophon: string };
+  footer: {
+    rights: string;
+    colophon: string;
+    /** Shown only when the site has a visit counter: says so, and links to Yandex's page on opting out. */
+    stats: { text: string; link: string; href: string };
+  };
 }
 
 /** Facts that do not change with the language. */

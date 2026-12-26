@@ -324,5 +324,10 @@ export const ru: Content = {
   footer: {
     rights: '© 2026 Хидирбек Октябров',
     colophon: 'Бейдж в фильме отрисован по настоящим файлам платы и корпуса. Сделано на React, Three.js и Node.js.',
+    stats: {
+      text: 'Посещения считает Яндекс Метрика, она использует файлы cookie.',
+      link: 'Как отключить',
+      href: 'https://yandex.ru/support/metrica/ru/general/opt-out',
+    },
   },
 };

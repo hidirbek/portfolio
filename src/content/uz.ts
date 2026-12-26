@@ -320,5 +320,10 @@ export const uz: Content = {
   footer: {
     rights: '© 2026 Khidirbek Oktyabrov',
     colophon: 'Filmdagi beydj haqiqiy plata va korpus fayllaridan chizilgan. React, Three.js va Node.js’da qurilgan.',
+    stats: {
+      text: 'Tashriflarni Yandex Metrika sanaydi, u cookie fayllaridan foydalanadi.',
+      link: 'Qanday o‘chiriladi',
+      href: 'https://yandex.com/support/metrica/en/general/opt-out',
+    },
   },
 };

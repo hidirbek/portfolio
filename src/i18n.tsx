@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CONTENT, type Content, type Lang } from './content';
+import { visitParam } from './metrika';
 
 const KEY = 'portfolio.lang';
 
@@ -49,6 +50,7 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = lang;
     document.title = c.meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', c.meta.description);
+    visitParam('language', lang);
   }, [lang, c]);
 
   const value = useMemo(() => ({ lang, setLang, c }), [lang, setLang, c]);

@@ -315,6 +315,11 @@
   color: var(--ink-2);
 }
 
+/* The notice about the visit counter takes a line of its own under the other two. */
+.foot__stats {
+  flex-basis: 100%;
+}
+
 @media (max-width: 900px) {
   .index__row {
     grid-template-columns: 1fr;

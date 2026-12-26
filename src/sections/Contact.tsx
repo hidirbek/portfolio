@@ -80,6 +80,9 @@ export function Contact() {
     const shared = {
       id: inputId,
       name: k,
+      // Metrica's form analytics sends what is typed into a form. This class, which is
+      // Metrica's own, keeps the text out of it.
+      className: 'ym-disable-keys',
       value: values[k],
       onChange: set(k),
       'aria-invalid': errors[k] ? true : undefined,

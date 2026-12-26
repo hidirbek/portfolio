@@ -81,6 +81,34 @@ Without WebGL the film becomes a plain page with the same text.
 To also get each message in Telegram, copy `.env.example` to `.env` and fill in
 `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
 
+## Visit statistics
+
+Visits are counted with Yandex Metrica. `METRIKA_ID` at the top of `vite.config.ts` holds the
+counter number, the one shown next to the site on Metrica's "Мои счетчики" page. Set it to `0`
+and the site is built without the counter.
+
+With a number set:
+
+- The build writes Metrica's counter code into the page. The code runs only on the site's
+  own address (the canonical link in `index.html`), and not in a headless or automated
+  browser. So `npm run dev`, `npm start` on localhost and scripted checks add no visits.
+- The page tells Metrica two things about a visit, listed in its report
+  "Отчеты → Содержание → Параметры визитов": `language`, the language the page was read in,
+  and `watched`, the parts of the page the visitor spent at least two seconds in
+  (`src/film/watched.ts`).
+- The footer says that visits are counted and links to Yandex's page about opting out.
+  Metrica's terms of use ask for that. The text is `footer.stats` in `src/content/`.
+- The contact form's fields carry Metrica's class `ym-disable-keys` (`src/sections/Contact.tsx`).
+  Without it Metrica's form analytics sends the text typed into them. That part is switched on
+  in the counter's settings, not in the code of the site.
+- The server lets Metrica's own sites show the page in a frame, which its click map needs
+  (`server/index.js`). Every other site is still refused.
+
+Session Replay ("Вебвизор") is left out of the code. It replays changes to the page's markup, not the
+3D canvas, so a recording would show the captions without the film. This page also changes
+its markup on every frame while it scrolls, which is extra work for the recorder. To try
+it, add `webvisor: true` to the `init` options in `vite.config.ts`.
+
 ## Settings
 
 All optional, read from `.env` by `npm start`:
@@ -169,6 +197,7 @@ scripts/ship.mjs      uploads the package to a Docker server and restarts the co
 server/               Express: api.js (contact form), index.js (serves dist/)
 src/content/          all text, three languages
 src/film/             scroll clock, timeline, captions, labels, top bar, chapter line
+src/metrika.ts        visit counter (Yandex Metrica)
 src/scene/            the 3D sets and the camera
 src/sections/         the page below the film: work, path, contact, footer
 src/styles/           base.css, film.css, doc.css

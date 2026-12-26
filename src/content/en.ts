@@ -324,5 +324,10 @@ export const en: Content = {
   footer: {
     rights: '© 2026 Khidirbek Oktyabrov',
     colophon: 'The badge in the film is rendered from the real board and case files. Built with React, Three.js and Node.js.',
+    stats: {
+      text: 'Visits are counted by Yandex Metrica, which uses cookies.',
+      link: 'How to opt out',
+      href: 'https://yandex.com/support/metrica/en/general/opt-out',
+    },
   },
 };

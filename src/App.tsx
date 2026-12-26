@@ -2,6 +2,7 @@ import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode 
 import { useContent } from './i18n';
 import { film, markReady, onTick, startClock } from './film/clock';
 import { applyRoom } from './film/rooms';
+import { trackWatched } from './film/watched';
 import { Film } from './film/Film';
 import { Hud } from './film/Hud';
 import { TopBar } from './film/TopBar';
@@ -49,6 +50,7 @@ export default function App() {
   useEffect(() => {
     if (!filmRef.current || !stageRef.current) return;
     const offRoom = onTick((f) => applyRoom(f.t));
+    const offWatched = trackWatched();
     const stop = startClock({
       film: filmRef.current,
       stage: stageRef.current,
@@ -59,6 +61,7 @@ export default function App() {
     return () => {
       window.clearTimeout(fallback);
       offRoom();
+      offWatched();
       stop();
     };
   }, []);
